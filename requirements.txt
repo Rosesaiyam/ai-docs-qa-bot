@@ -1,0 +1,4 @@
+streamlit
+pypdf
+langchain-google-genai
+langchain-core
