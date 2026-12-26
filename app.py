@@ -13,7 +13,7 @@ st.caption("Developed by Jyoti Saiyam | Generative AI & LLMs Internship Project"
 # Sidebar for API Key and PDF Upload
 with st.sidebar:
     st.header("⚙️ Settings & Upload")
-    api_key = st.text_input("Enter Google Gemini API Key:", type="password")
+    api_key = st.secrets["GEMINI_API_KEY"]
     pdf_docs = st.file_uploader("Upload your PDF Document", type=["pdf"])
     process_btn = st.button("Process Document")
 
