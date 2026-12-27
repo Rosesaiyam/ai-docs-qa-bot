@@ -87,7 +87,7 @@ Context:
 
 Question: {user_question}
 Answer:"""
-            llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite", temperature=0.2, google_api_key=api_key)
+            llm = ChatGoogleGenerativeAI(model="gemini-3.1-flash-lite", temperature=0.2, google_api_key=api_key)
             response = llm.invoke([HumanMessage(content=prompt)])
             st.subheader("🤖 AI Answer:")
             st.write(response.content)
