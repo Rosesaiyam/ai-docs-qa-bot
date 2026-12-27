@@ -90,4 +90,7 @@ Answer:"""
             llm = ChatGoogleGenerativeAI(model="gemini-3.1-flash-lite", temperature=0.2, google_api_key=api_key)
             response = llm.invoke([HumanMessage(content=prompt)])
             st.subheader("🤖 AI Answer:")
-            st.write(response.content)
+            answer = response.content
+            if isinstance(answer, list):
+                answer = "". join([part["text"] for part in answer if isinstance(part, dict) and "text" in part])
+            st.werite(answer)
