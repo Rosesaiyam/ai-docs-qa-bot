@@ -93,4 +93,4 @@ Answer:"""
             answer = response.content
             if isinstance(answer, list):
                 answer = "". join([part["text"] for part in answer if isinstance(part, dict) and "text" in part])
-            st.werite(answer)
+            st.write(answer)
