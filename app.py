@@ -34,13 +34,13 @@ def get_text_chunks(text):
 
 # 3. Create Vector Embeddings
 def create_embeddings(chunks, api_key):
-    embeddings_model = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004", google_api_key=api_key)
+    embeddings_model = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001", google_api_key=api_key)
     vectors = embeddings_model.embed_documents(chunks)
     return np.array(vectors)
 
 # 4. Find most relevant chunks using Cosine Similarity
 def find_relevant_chunks(question, chunks, chunk_vectors, api_key, top_k=3):
-    embeddings_model = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004", google_api_key=api_key)
+    embeddings_model = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001", google_api_key=api_key)
     q_vector = np.array(embeddings_model.embed_query(question))
     
     # Cosine Similarity calculation
@@ -87,7 +87,7 @@ Context:
 
 Question: {user_question}
 Answer:"""
-            llm = ChatGoogleGenerativeAI(model="gemini-1.5-flash", temperature=0.2, google_api_key=api_key)
+            llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0.2, google_api_key=api_key)
             response = llm.invoke([HumanMessage(content=prompt)])
             st.subheader("🤖 AI Answer:")
             st.write(response.content)
